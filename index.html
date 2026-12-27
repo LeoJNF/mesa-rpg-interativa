@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111313">
+    <meta name="description" content="Uma mesa de RPG de fantasia sombria para jogar no navegador.">
+    <link rel="icon" href="data:,">
+    <title>A Vigília — Mesa de RPG</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Navegação da campanha">
+        <a class="brand-mark" href="#" aria-label="A Vigília, início">V<span>✳</span></a>
+        <div class="rail-rule"></div>
+        <button class="rail-link active" aria-label="Aventura" title="Aventura">⌂</button>
+        <button class="rail-link" aria-label="Diário" title="Diário" id="diary-nav">▤</button>
+        <button class="rail-link" aria-label="Personagem" title="Personagem" id="character-nav">♙</button>
+        <div class="rail-bottom"><span class="online-dot"></span><span>SESSÃO 01</span></div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="campaign-label"><span class="eyebrow">CAMPANHA</span><span class="campaign-name">A Vigília da Lua Partida</span></div>
+          <div class="session-status"><span class="status-pip"></span> A mesa está aberta</div>
+          <button class="icon-button" id="reset-button" aria-label="Recomeçar aventura" title="Recomeçar aventura">↺</button>
+        </header>
+
+        <div class="workspace">
+          <section class="story-column" aria-label="Narrativa da aventura">
+            <div class="scene-heading">
+              <span class="chapter-tag"><span class="chapter-icon">✦</span> PRÓLOGO <span class="tag-divider">/</span> <span id="scene-number">01</span></span>
+              <span class="location-label"><span>⌖</span> <span id="scene-location">O litoral de Salmar</span></span>
+            </div>
+            <article class="story-card">
+              <div class="story-art" role="img" aria-label="Ruínas antigas sob uma lua dourada">
+                <div class="moon"></div>
+                <div class="art-stars"></div>
+                <div class="far-ridge"></div>
+                <div class="sea"></div>
+                <div class="cliff cliff-left"></div>
+                <div class="cliff cliff-right"></div>
+                <div class="ruin ruin-one"><i></i><i></i><i></i><b></b></div>
+                <div class="ruin ruin-two"><i></i><i></i><b></b></div>
+                <div class="art-caption"><span class="caption-line"></span> AS RUÍNAS DE VÉSPERA</div>
+              </div>
+              <div class="story-copy">
+                <div class="story-meta"><span class="narrator-mark">✦</span> <span>O MESTRE NARRA</span><span class="meta-line"></span><span id="story-time">AGORA</span></div>
+                <h1 id="story-title">A maré trouxe um presságio</h1>
+                <p id="story-text">A lua se partiu sobre Salmar há três noites. Desde então, os sinos da cidade tocam sozinhos, sempre que a maré baixa. Você chega às ruínas de Véspera seguindo um mapa encharcado e uma promessa que talvez nunca devesse ter feito.</p>
+                <div class="story-quote" id="story-quote">“Se ouvir seu nome vindo do mar, não responda.” <span>— aviso rabiscado no mapa</span></div>
+              </div>
+            </article>
+
+            <section class="choice-section" aria-labelledby="choice-title">
+              <div class="section-title-row"><h2 id="choice-title">O que você faz?</h2><span class="soft-hint">Escolha um caminho ou invente o seu.</span></div>
+              <div class="choices" id="choices">
+                <button class="choice-card" data-choice="ruinas">
+                  <span class="choice-number">01</span><span class="choice-copy"><strong>Examinar as ruínas</strong><small>Procurar uma entrada antes que a maré suba.</small></span><span class="choice-arrow">↗</span>
+                </button>
+                <button class="choice-card" data-choice="mar">
+                  <span class="choice-number">02</span><span class="choice-copy"><strong>Seguir os sinos</strong><small>Descer pela praia em direção ao som.</small></span><span class="choice-arrow">↗</span>
+                </button>
+                <button class="choice-card" data-choice="esperar">
+                  <span class="choice-number">03</span><span class="choice-copy"><strong>Observar de longe</strong><small>Esperar e entender o que se move na névoa.</small></span><span class="choice-arrow">↗</span>
+                </button>
+              </div>
+              <form class="action-form" id="action-form">
+                <label class="sr-only" for="action-input">Descreva outra ação</label>
+                <span class="action-spark">✧</span>
+                <input id="action-input" autocomplete="off" maxlength="180" placeholder="Ou descreva qualquer outra ação..." required>
+                <button type="submit">Tentar <span>↗</span></button>
+              </form>
+            </section>
+          </section>
+
+          <aside class="side-column" aria-label="Personagem e dados">
+            <section class="character-card" id="character-card">
+              <div class="card-heading"><span>SEU PERSONAGEM</span><button class="text-button" id="edit-character">EDITAR</button></div>
+              <div class="hero-identity">
+                <div class="avatar" aria-hidden="true"><span>✦</span><i></i></div>
+                <div><h2 id="hero-name">Liora</h2><p id="hero-class">Exploradora de relíquias</p></div>
+              </div>
+              <div class="character-divider"></div>
+              <div class="stat-line"><span>Vitalidade</span><div class="health-track"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></div><b>5 / 6</b></div>
+              <div class="stat-chips"><span>AGI <b>+3</b></span><span>INT <b>+2</b></span><span>FOR <b>+1</b></span></div>
+            </section>
+
+            <section class="dice-card" aria-label="Mesa de dados">
+              <div class="card-heading"><span>MESA DE DADOS</span><span class="dice-type">D20</span></div>
+              <div class="dice-stage">
+                <div class="dice-glow"></div>
+                <canvas id="dice-canvas" aria-label="Dado de vinte faces em 3D"></canvas>
+                <div class="dice-shadow"></div>
+                <div class="roll-result" id="roll-result" aria-live="polite"></div>
+              </div>
+              <p class="dice-caption" id="dice-caption">Um teste aguarda sua coragem.</p>
+              <div class="roll-controls">
+                <label for="stat-select">Atributo</label>
+                <select id="stat-select">
+                  <option value="agi">Agilidade (+3)</option>
+                  <option value="int">Inteligência (+2)</option>
+                  <option value="for">Força (+1)</option>
+                  <option value="cha">Presença (+0)</option>
+                </select>
+                <button class="roll-button" id="roll-button"><span>⚄</span> Rolar o d20 <kbd>⏎</kbd></button>
+              </div>
+              <div class="last-roll" id="last-roll"><span class="roll-dot"></span><span>Aguardando sua primeira rolagem</span></div>
+            </section>
+
+            <section class="journal-card" id="journal-card">
+              <div class="card-heading"><span>DIÁRIO DA JORNADA</span><span class="journal-count" id="journal-count">0</span></div>
+              <div class="journal-entry" id="journal-entry"><span class="journal-icon">✧</span><p>Sua história começa quando você der o primeiro passo.</p></div>
+            </section>
+            <p class="footer-note">UMA AVENTURA PARA <span>UMA ALMA CURIOSA</span></p>
+          </aside>
+        </div>
+      </main>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
