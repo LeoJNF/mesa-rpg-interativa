@@ -1,72 +1,65 @@
 "use strict";
 
 const sides = 20;
-const stats = { agi: 3, int: 2, for: 1, cha: 0 };
+const classes = {
+  pilot: { name: "Piloto", role: "Manobras e reflexos", stats: { agi: 3, int: 1, for: 0, cha: 1 } },
+  engineer: { name: "Engenheira", role: "Ciência e reparos", stats: { agi: 1, int: 3, for: 1, cha: 0 } },
+  psion: { name: "Psíquica", role: "Mente e sinais", stats: { agi: 0, int: 2, for: 0, cha: 3 } },
+  guardian: { name: "Guardiã", role: "Combate e proteção", stats: { agi: 1, int: 0, for: 3, cha: 1 } }
+};
 const statNames = { agi: "Agilidade", int: "Inteligência", for: "Força", cha: "Presença" };
+const statAbbreviations = { agi: "AGI", int: "INT", for: "FOR", cha: "PRE" };
 const scenes = {
   initial: {
     number: "01",
-    location: "O litoral de Salmar",
-    title: "A maré trouxe um presságio",
-    text: "A lua se partiu sobre Salmar há três noites. Desde então, os sinos da cidade tocam sozinhos, sempre que a maré baixa. Você chega às ruínas de Véspera seguindo um mapa encharcado e uma promessa que talvez nunca devesse ter feito.",
-    quote: "“Se ouvir seu nome vindo do mar, não responda.”",
-    source: "— aviso rabiscado no mapa",
+    location: "Órbita de Nix",
+    title: "O sinal que veio do vazio",
+    text: "Há seis horas, a estação Nix-9 desapareceu dos mapas. Agora ela transmite uma mensagem impossível: seu próprio pedido de socorro, enviado daqui a 19 minutos. A bordo da nave Andorinha, vocês são a única tripulação ao alcance.",
+    quote: "“Se a voz no rádio souber seu nome, corte a transmissão.”",
+    source: "— protocolo de contato desconhecido",
     choices: [
-      ["ruinas", "Examinar as ruínas", "Procurar uma entrada antes que a maré suba."],
-      ["mar", "Seguir os sinos", "Descer pela praia em direção ao som."],
-      ["esperar", "Observar de longe", "Esperar e entender o que se move na névoa."]
+      ["scan", "Rastrear o sinal", "Triangular a transmissão antes que ela suma."],
+      ["approach", "Aproximar da estação", "Confiar nos motores e seguir direto ao alvo."],
+      ["reply", "Responder ao chamado", "Descobrir quem — ou o que — está do outro lado."]
     ]
   },
-  ruins: {
+  signal: {
     number: "02",
-    location: "As ruínas de Véspera",
-    title: "Uma porta sem fechadura",
-    text: "Entre colunas comidas pelo sal, você encontra uma porta de pedra com uma cavidade no formato de lua crescente. Símbolos recentes brilham nas bordas. Atrás dela, algo bate três vezes — e espera.",
-    quote: "A pedra está morna. O mar, lá embaixo, recua depressa demais.",
-    source: "— as ruínas respiram",
+    location: "Perímetro de Nix-9",
+    title: "A estação que não existe",
+    text: "Nix-9 aparece à frente, girando devagar. As luzes estão acesas, mas as janelas mostram um céu estrelado diferente do lado de fora. O sinal vem do módulo médico. Na gravação, sua própria voz pede que vocês não atraquem.",
+    quote: "O relógio da nave marca 19 minutos até o impacto. A gravação diz 18.",
+    source: "— uma contagem regressiva impossível",
     choices: [
-      ["inspecionar", "Decifrar os símbolos", "Entender o que a porta espera de você."],
-      ["abrir", "Forçar a passagem", "Usar a força antes que a maré volte."],
-      ["responder", "Bater três vezes", "Devolver o chamado que veio de dentro."]
+      ["dock", "Acoplar no módulo médico", "Entrar na estação e investigar o sinal."],
+      ["scanstation", "Escanear o casco", "Procurar energia, vida ou algo escondido."],
+      ["evade", "Manter distância", "Ganhar tempo e calcular uma rota segura."]
     ]
   },
-  sea: {
-    number: "02",
-    location: "A praia das conchas negras",
-    title: "O sino sob as ondas",
-    text: "Cada passo pela areia molhada faz o toque ficar mais claro. A névoa se abre ao redor de uma escadaria que desce direto para o mar. No último degrau, uma luz dourada pisca sob a água, como se alguém segurasse uma lanterna.",
-    quote: "Por um instante, a luz desenha seu rosto — embora esteja debaixo d’água.",
-    source: "— um reflexo impossível",
-    choices: [
-      ["descer", "Descer os degraus", "A maré está baixa. Por enquanto."],
-      ["chamar", "Chamar pela figura", "Descobrir se há alguém lá embaixo."],
-      ["contornar", "Procurar outro caminho", "Seguir a falésia até a enseada."]
-    ]
-  },
-  watch: {
-    number: "02",
-    location: "O alto da falésia",
-    title: "A névoa tem olhos",
-    text: "Você espera. A paciência recompensa: a névoa se move contra o vento, contornando as ruínas como uma criatura à procura de entrada. Por um segundo, dois pontos dourados se acendem dentro dela. Então a coisa sussurra seu nome.",
-    quote: "O aviso no mapa volta à memória. Não responda.",
-    source: "— mas ela já sabe que você está aqui",
-    choices: [
-      ["esconder", "Se esconder na falésia", "Deixar a névoa passar sem ser notado."],
-      ["observar", "Estudar a criatura", "Descobrir o que ela evita."],
-      ["confrontar", "Acender uma tocha", "Mostrar que você não teme a escuridão."]
-    ]
-  },
-  door: {
+  station: {
     number: "03",
-    location: "O limiar esquecido",
-    title: "A porta respondeu",
-    text: "A pedra se abre com um suspiro antigo. Uma escada espiral desce até uma câmara iluminada por cristais lunares. No centro, um pedestal vazio guarda a marca de algo que foi arrancado — e ainda deixa um rastro de luz.",
-    quote: "Lá embaixo, um sino toca uma única vez.",
-    source: "— a aventura continua",
+    location: "Interior da Nix-9",
+    title: "Gravidade para lugar nenhum",
+    text: "O corredor está tomado por água suspensa em esferas perfeitas. Ferramentas e cadernos flutuam ao redor de uma escotilha aberta. Do outro lado, uma luz pulsa no ritmo de um coração. O rádio chia: “Vocês chegaram cedo demais.”",
+    quote: "Sua sombra se move um segundo antes de você.",
+    source: "— anomalia gravitacional detectada",
     choices: [
-      ["descer", "Descer até a câmara", "Seguir o rastro de luz."],
-      ["examinar", "Examinar o pedestal", "Procurar pistas antes de avançar."],
-      ["voltar", "Recuar e se preparar", "Nem toda coragem precisa ser imediata."]
+      ["cross", "Atravessar o corredor", "Chegar à escotilha sem tocar nas esferas."],
+      ["repair", "Restaurar a gravidade", "Usar o painel de emergência da estação."],
+      ["voice", "Seguir a voz", "Descobrir quem está falando pelo rádio."]
+    ]
+  },
+  core: {
+    number: "04",
+    location: "Núcleo de Nix-9",
+    title: "A mensagem de amanhã",
+    text: "No núcleo, uma janela se abre para um céu sem estrelas. Do outro lado, a Andorinha aparece danificada, com sua tripulação olhando de volta. O sinal de socorro começa a ser gravado — palavra por palavra — por alguém que ainda não nasceu.",
+    quote: "A decisão de vocês pode fechar o ciclo ou abrir o que está esperando.",
+    source: "— continuação em aberto",
+    choices: [
+      ["close", "Desligar o núcleo", "Interromper o sinal antes que atravesse."],
+      ["record", "Gravar uma resposta", "Enviar uma mensagem para o próprio passado."],
+      ["enter", "Atravessar a janela", "Seguir a transmissão até sua origem."]
     ]
   }
 };
@@ -75,15 +68,23 @@ const $ = (selector) => document.querySelector(selector);
 const canvas = $("#dice-canvas");
 const context = canvas.getContext("2d");
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const storageKey = "vigilia-rpg-session-v1";
+const storageKey = "orbita-rpg-session-v2";
+const profileKey = "orbita-rpg-profile-v1";
+const playerIdKey = "orbita-rpg-player-id";
 let sceneId = "initial";
 let journal = [];
-let currentRoll = null;
+let lastRoll = null;
 let rolling = false;
 let angleX = -0.5;
 let angleY = 0.6;
 let animationFrame = 0;
 let toastTimer;
+let roomChannel = null;
+let roomCode = "";
+let connectionSequence = 0;
+let joinedAt = 0;
+let profile = loadProfile();
+let supabaseClient = null;
 
 const phi = (1 + Math.sqrt(5)) / 2;
 const vertices = [
@@ -186,7 +187,64 @@ function drawResize() {
   animationFrame = window.requestAnimationFrame(idleAnimation);
 }
 
-function setScene(id) {
+function getPlayerId() {
+  let playerId = localStorage.getItem(playerIdKey);
+  if (!playerId) {
+    playerId = crypto.randomUUID();
+    localStorage.setItem(playerIdKey, playerId);
+  }
+  return playerId;
+}
+
+function loadProfile() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(profileKey) || "null");
+    if (saved && typeof saved.name === "string" && classes[saved.classKey]) return saved;
+  } catch (error) {
+    console.warn("O personagem salvo não pôde ser recuperado.", error);
+  }
+  return { name: "Comandante", classKey: "pilot" };
+}
+
+function saveProfile() {
+  try {
+    localStorage.setItem(profileKey, JSON.stringify(profile));
+  } catch (error) {
+    console.warn("O personagem não pôde ser salvo neste navegador.", error);
+  }
+}
+
+function applyProfile() {
+  const selectedClass = classes[profile.classKey] ? profile.classKey : "pilot";
+  profile.classKey = selectedClass;
+  $("#player-name").value = profile.name;
+  $("#class-select").value = selectedClass;
+  $("#hero-name").textContent = profile.name;
+  $("#hero-class").textContent = classes[selectedClass].name;
+  $("#stat-select").replaceChildren();
+  Object.entries(statNames).forEach(([key, name]) => {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = `${name} (+${classes[selectedClass].stats[key]})`;
+    $("#stat-select").append(option);
+  });
+  renderStats();
+}
+
+function renderStats() {
+  const stats = classes[profile.classKey].stats;
+  $("#stat-chips").replaceChildren();
+  Object.keys(statAbbreviations).forEach((key) => {
+    const chip = document.createElement("span");
+    chip.append(document.createTextNode(`${statAbbreviations[key]} `));
+    const value = document.createElement("b");
+    value.textContent = `${stats[key] >= 0 ? "+" : ""}${stats[key]}`;
+    chip.append(value);
+    $("#stat-chips").append(chip);
+  });
+}
+
+function setScene(id, persist = true) {
   const scene = scenes[id];
   if (!scene) return;
   sceneId = id;
@@ -221,20 +279,20 @@ function setScene(id) {
     choices.append(button);
   });
   $("#story-time").textContent = id === "initial" ? "AGORA" : "HÁ POUCO";
-  saveSession();
+  if (persist) saveSession();
 }
 
 function chooseAction(key, title) {
   const next = {
-    ruinas: "ruins", abrir: "door", inspecionar: "door", responder: "door",
-    mar: "sea", descer: "door", chamar: "sea", contornar: "ruins",
-    esperar: "watch", observar: "watch", esconder: "ruins", confrontar: "sea",
-    examinar: "door", voltar: "initial"
-  }[key] || (sceneId === "initial" ? "ruins" : "door");
-  const note = `${title}: você se aproxima do desconhecido.`;
-  addJournal(note);
+    scan: "signal", approach: "signal", reply: "signal",
+    dock: "station", scanstation: "signal", evade: "signal",
+    cross: "core", repair: "station", voice: "core",
+    close: "initial", record: "initial", enter: "core"
+  }[key] || (sceneId === "initial" ? "signal" : "station");
+  addJournal(`${title}: a tripulação age em conjunto.`);
   setScene(next);
-  showToast(note);
+  broadcastState();
+  showToast(`${profile.name} deu uma ordem à tripulação.`);
 }
 
 function addJournal(text) {
@@ -253,7 +311,7 @@ function renderJournal() {
     icon.className = "journal-icon";
     icon.textContent = "✧";
     const text = document.createElement("p");
-    text.textContent = "Sua história começa quando você der o primeiro passo.";
+    text.textContent = "A missão começa quando a tripulação responder ao chamado.";
     entry.append(icon, text);
     return;
   }
@@ -273,7 +331,7 @@ function renderJournal() {
 function rollDie() {
   if (rolling) return;
   const selectedStat = $("#stat-select").value;
-  const modifier = stats[selectedStat];
+  const modifier = classes[profile.classKey].stats[selectedStat];
   const action = $("#action-input").value.trim();
   const target = action ? 13 : 12;
   const randomLimit = Math.floor(0x100000000 / sides) * sides;
@@ -284,11 +342,11 @@ function rollDie() {
   const rawRoll = randomValue % sides + 1;
   const total = rawRoll + modifier;
   const success = rawRoll === sides || (rawRoll !== 1 && total >= target);
-  currentRoll = { rawRoll, total, modifier, selectedStat, action, success, target };
+  lastRoll = { rawRoll, total, modifier, selectedStat, action, success, target, roller: profile.name };
   rolling = true;
   $("#roll-button").disabled = true;
   $("#roll-result").classList.remove("visible");
-  $("#dice-caption").textContent = action ? "O destino responde à sua tentativa..." : "O destino está em movimento...";
+  $("#dice-caption").textContent = action ? "A tripulação aguarda o resultado..." : "O destino está em movimento...";
   const startX = angleX;
   const startY = angleY;
   const duration = prefersReducedMotion ? 250 : 1550;
@@ -302,7 +360,7 @@ function rollDie() {
     if (progress < 1) {
       animationFrame = window.requestAnimationFrame(tumble);
     } else {
-      finishRoll(currentRoll);
+      finishRoll(lastRoll);
     }
   }
   window.requestAnimationFrame(tumble);
@@ -315,21 +373,215 @@ function finishRoll(result) {
   $("#roll-result").classList.add("visible");
   const label = result.rawRoll === 20 ? "Sucesso crítico!" : result.rawRoll === 1 ? "Falha crítica." : result.success ? "Sucesso!" : "Quase — não desta vez.";
   $("#dice-caption").textContent = `${label} ${result.rawRoll} + ${result.modifier} = ${result.total}`;
-  $("#last-roll").innerHTML = `<span class="roll-dot"></span><span><b style="color:#d2c08f">${result.rawRoll} + ${result.modifier} = ${result.total}</b> · ${escapeHTML(statNames[result.selectedStat])}</span>`;
-  const description = result.action || "Seu teste";
+  $("#last-roll").textContent = `${result.roller}: ${result.rawRoll} + ${result.modifier} = ${result.total} · ${statNames[result.selectedStat]}`;
+  const description = result.action || "Teste da tripulação";
   const outcome = result.success
-    ? `${description}: sucesso — o d20 mostra ${result.rawRoll}, total ${result.total}. O caminho se revela.`
-    : `${description}: o d20 mostra ${result.rawRoll}, total ${result.total}. Você percebe o perigo a tempo, mas algo muda.`;
+    ? `${description}: sucesso de ${result.roller} — ${result.rawRoll} + ${result.modifier} = ${result.total}.`
+    : `${description}: ${result.roller} obteve ${result.rawRoll} + ${result.modifier} = ${result.total}. Algo muda no plano.`;
   addJournal(outcome);
   $("#action-input").value = "";
+  broadcastState();
   showToast(label);
   setTimeout(() => $("#roll-result").classList.remove("visible"), 2100);
 }
 
-function escapeHTML(value) {
-  return value.replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[character]);
+function currentState() {
+  return { sceneId, journal, lastRoll };
+}
+
+function validRemoteState(state) {
+  return state && scenes[state.sceneId] && Array.isArray(state.journal)
+    && state.journal.length <= 4
+    && state.journal.every((entry) => entry && typeof entry.text === "string" && entry.text.length <= 400
+      && typeof entry.time === "string" && entry.time.length <= 24);
+}
+
+function applyRemoteState(state) {
+  if (!validRemoteState(state)) return;
+  setScene(state.sceneId, false);
+  journal = state.journal;
+  lastRoll = state.lastRoll || null;
+  renderJournal();
+  if (lastRoll && Number.isInteger(lastRoll.rawRoll) && lastRoll.rawRoll >= 1 && lastRoll.rawRoll <= 20) {
+    $("#last-roll").textContent = `${lastRoll.roller || "Tripulação"}: ${lastRoll.rawRoll} + ${lastRoll.modifier || 0} = ${lastRoll.total} · ${statNames[lastRoll.selectedStat] || "Atributo"}`;
+  }
+  saveSession();
+}
+
+function presencePlayers() {
+  if (!roomChannel) return [];
+  const presence = roomChannel.presenceState();
+  const players = Object.entries(presence).flatMap(([key, entries]) => entries.map((entry) => ({
+    id: entry.playerId || key,
+    name: typeof entry.name === "string" ? entry.name : "Tripulante",
+    classKey: classes[entry.classKey] ? entry.classKey : "pilot",
+    joinedAt: Number(entry.joinedAt) || 0
+  })));
+  return [...new Map(players.map((player) => [player.id, player])).values()]
+    .sort((a, b) => a.joinedAt - b.joinedAt);
+}
+
+function renderPlayers() {
+  const players = presencePlayers();
+  $("#crew-count").textContent = `${players.length}/4`;
+  const list = $("#player-list");
+  list.replaceChildren();
+  players.forEach((player, index) => {
+    const row = document.createElement("div");
+    row.className = "player-chip";
+    const dot = document.createElement("span");
+    dot.className = "online-dot";
+    const name = document.createElement("span");
+    name.textContent = player.name + (player.id === getPlayerId() ? " (você)" : "");
+    const role = document.createElement("small");
+    role.textContent = `${index === 0 ? "CAPITÃ · " : ""}${classes[player.classKey].name}`;
+    row.append(dot, name, role);
+    list.append(row);
+  });
+}
+
+function setRoomStatus(message) {
+  $("#room-status").textContent = message;
+}
+
+async function broadcast(event, payload) {
+  if (!roomChannel) return;
+  try {
+    const result = await roomChannel.send({ type: "broadcast", event, payload });
+    if (result !== "ok") {
+      setRoomStatus("A sincronização falhou. Verifique a conexão e tente novamente.");
+      console.error("Supabase Realtime broadcast failed:", result);
+    }
+  } catch (error) {
+    setRoomStatus("A conexão com a sala caiu. Tente entrar novamente.");
+    console.error("Supabase Realtime broadcast failed:", error);
+  }
+}
+
+function broadcastState() {
+  if (roomChannel) broadcast("game_state", currentState());
+}
+
+async function disconnectRoom(message = "Você saiu da sala.") {
+  connectionSequence++;
+  if (roomChannel) {
+    const channel = roomChannel;
+    roomChannel = null;
+    await channel.unsubscribe();
+  }
+  roomCode = "";
+  $("#share-room").hidden = true;
+  $("#crew-count").textContent = "0/4";
+  $("#player-list").replaceChildren();
+  setRoomStatus(message);
+}
+
+function makeRoomCode() {
+  const alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  return Array.from(bytes, (byte) => alphabet[byte % alphabet.length]).join("");
+}
+
+async function connectRoom(code, isHost) {
+  if (!supabaseClient) {
+    setRoomStatus("Configure o projeto Supabase no arquivo config.js para ativar salas online.");
+    showToast("Falta configurar a conexão Supabase.");
+    return;
+  }
+  const playerName = $("#player-name").value.trim().slice(0, 24);
+  if (!playerName) {
+    $("#player-name").focus();
+    showToast("Digite seu nome de chamada.");
+    return;
+  }
+  profile = { name: playerName, classKey: $("#class-select").value };
+  saveProfile();
+  applyProfile();
+  await disconnectRoom("Conectando à sala...");
+  const sequence = ++connectionSequence;
+  roomCode = code;
+  $("#room-code").value = code;
+  $("#share-room").hidden = false;
+  const playerId = getPlayerId();
+  let channel;
+  try {
+    channel = supabaseClient.channel(`room:${code}`, {
+      config: { broadcast: { self: false }, presence: { key: playerId } }
+    });
+    roomChannel = channel;
+    channel
+      .on("broadcast", { event: "game_state" }, ({ payload }) => applyRemoteState(payload))
+      .on("broadcast", { event: "sync_request" }, async () => {
+        const players = presencePlayers();
+        if (players[0]?.id === playerId) await broadcast("game_state", currentState());
+      })
+      .on("presence", { event: "sync" }, renderPlayers);
+    setRoomStatus("Conectando com segurança...");
+    await new Promise((resolve, reject) => {
+      const timeout = window.setTimeout(() => reject(new Error("A conexão expirou.")), 12000);
+      channel.subscribe((status, error) => {
+        if (sequence !== connectionSequence) return;
+        if (status === "SUBSCRIBED") {
+          window.clearTimeout(timeout);
+          resolve();
+        } else if (status === "CHANNEL_ERROR" || status === "TIMED_OUT" || status === "CLOSED") {
+          window.clearTimeout(timeout);
+          reject(error || new Error(`Realtime: ${status}`));
+        }
+      });
+    });
+    const currentPlayers = presencePlayers();
+    if (!isHost && currentPlayers.length >= 4) {
+      await disconnectRoom("Essa sala já está cheia (limite: 4 tripulantes).");
+      return;
+    }
+    const tracked = await channel.track({
+      playerId,
+      name: profile.name,
+      classKey: profile.classKey,
+      joinedAt: Date.now()
+    });
+    if (tracked !== "ok") throw new Error("Não foi possível registrar sua presença na sala.");
+    joinedAt = Date.now();
+    await new Promise((resolve) => window.setTimeout(resolve, 300));
+    const players = presencePlayers();
+    if (players.length > 4) {
+      await disconnectRoom("Essa sala já está cheia (limite: 4 tripulantes).");
+      return;
+    }
+    renderPlayers();
+    const inviteUrl = new URL(window.location.href);
+    inviteUrl.searchParams.set("room", code);
+    window.history.replaceState({}, "", inviteUrl);
+    setRoomStatus(`Sala ${code} · ${players.length}/4 tripulantes online`);
+    if (isHost) await broadcast("game_state", currentState());
+    else await broadcast("sync_request", { playerId });
+  } catch (error) {
+    if (roomChannel === channel) await disconnectRoom("Não foi possível conectar. Confira o código e a configuração Supabase.");
+    console.error("Não foi possível entrar na sala:", error);
+    showToast(error.message || "Falha ao conectar à sala.");
+  }
+}
+
+async function initializeSupabase() {
+  const config = window.RPG_CONFIG || {};
+  if (!config.supabaseUrl || !config.supabaseAnonKey) return;
+  $("#create-room").disabled = true;
+  $("#join-room").disabled = true;
+  setRoomStatus("Preparando a conexão online...");
+  try {
+    const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+    supabaseClient = createClient(config.supabaseUrl, config.supabaseAnonKey, {
+      realtime: { params: { eventsPerSecond: 5 } }
+    });
+    setRoomStatus("Pronto para criar uma sala online · até 4 tripulantes");
+  } catch (error) {
+    console.error("Configuração Supabase inválida:", error);
+    setRoomStatus("Não foi possível iniciar o Supabase. Confira a conexão e o arquivo config.js.");
+  } finally {
+    $("#create-room").disabled = false;
+    $("#join-room").disabled = false;
+  }
 }
 
 function showToast(message) {
@@ -337,12 +589,12 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
   window.clearTimeout(toastTimer);
-  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2400);
+  toastTimer = window.setTimeout(() => toast.classList.remove("show"), 2600);
 }
 
 function saveSession() {
   try {
-    localStorage.setItem(storageKey, JSON.stringify({ sceneId, journal }));
+    localStorage.setItem(storageKey, JSON.stringify(currentState()));
   } catch (error) {
     console.warn("Não foi possível salvar a sessão neste navegador.", error);
   }
@@ -351,10 +603,15 @@ function saveSession() {
 function restoreSession() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
-    if (saved && scenes[saved.sceneId] && Array.isArray(saved.journal)) {
-      journal = saved.journal.filter((entry) => entry && typeof entry.text === "string" && typeof entry.time === "string").slice(0, 4);
-      setScene(saved.sceneId);
+    if (validRemoteState(saved)) {
+      sceneId = saved.sceneId;
+      journal = saved.journal;
+      lastRoll = saved.lastRoll || null;
+      setScene(sceneId, false);
       renderJournal();
+      if (lastRoll?.rawRoll) {
+        $("#last-roll").textContent = `${lastRoll.roller || "Tripulação"}: ${lastRoll.rawRoll} + ${lastRoll.modifier || 0} = ${lastRoll.total}`;
+      }
     }
   } catch (error) {
     console.warn("A sessão salva não pôde ser recuperada.", error);
@@ -369,33 +626,60 @@ $("#action-form").addEventListener("submit", (event) => {
 $("#choices").addEventListener("click", (event) => {
   const button = event.target.closest("[data-choice]");
   if (!button) return;
-  const title = button.querySelector("strong").textContent;
-  chooseAction(button.dataset.choice, title);
+  chooseAction(button.dataset.choice, button.querySelector("strong").textContent);
 });
 $("#reset-button").addEventListener("click", () => {
-  if (rolling) return showToast("Espere a rolagem terminar para recomeçar.");
-  if (!window.confirm("Recomeçar a aventura? Seu diário desta sessão será apagado.")) return;
+  if (rolling) return showToast("Espere a rolagem terminar para reiniciar.");
+  if (!window.confirm("Reiniciar a missão para toda a tripulação?")) return;
   journal = [];
+  lastRoll = null;
   setScene("initial");
   renderJournal();
   $("#roll-result").classList.remove("visible");
-  $("#dice-caption").textContent = "Um teste aguarda sua coragem.";
-  $("#last-roll").innerHTML = '<span class="roll-dot"></span><span>Aguardando sua primeira rolagem</span>';
-  saveSession();
+  $("#dice-caption").textContent = "Um teste aguarda a tripulação.";
+  $("#last-roll").textContent = "Aguardando a primeira rolagem";
+  broadcastState();
 });
-$("#edit-character").addEventListener("click", () => {
-  const current = $("#hero-name").textContent;
-  const next = window.prompt("Como se chama sua personagem?", current);
-  if (next === null) return;
-  const name = next.trim().slice(0, 24);
-  if (!name) return showToast("O nome precisa ter pelo menos uma letra.");
-  $("#hero-name").textContent = name;
-  try {
-    localStorage.setItem("vigilia-rpg-hero-name", name);
-  } catch (error) {
-    console.warn("Não foi possível salvar o nome neste navegador.", error);
+$("#player-name").addEventListener("input", () => {
+  profile.name = $("#player-name").value.trim().slice(0, 24) || "Comandante";
+  $("#hero-name").textContent = profile.name;
+  saveProfile();
+});
+$("#class-select").addEventListener("change", async () => {
+  profile.classKey = $("#class-select").value;
+  saveProfile();
+  applyProfile();
+  if (roomChannel) {
+    await roomChannel.track({
+      playerId: getPlayerId(), name: profile.name, classKey: profile.classKey, joinedAt
+    });
+    renderPlayers();
   }
 });
+$("#create-room").addEventListener("click", () => connectRoom(makeRoomCode(), true));
+$("#join-room").addEventListener("click", () => {
+  const code = $("#room-code").value.trim().toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{8}$/.test(code)) {
+    showToast("O código da sala deve ter 8 caracteres.");
+    return;
+  }
+  connectRoom(code, false);
+});
+$("#room-code").addEventListener("input", () => {
+  $("#room-code").value = $("#room-code").value.toUpperCase().replace(/[^A-HJ-NP-Z2-9]/g, "").slice(0, 8);
+});
+$("#share-room").addEventListener("click", async () => {
+  if (!roomCode) return;
+  const inviteUrl = new URL(window.location.href);
+  inviteUrl.searchParams.set("room", roomCode);
+  try {
+    await navigator.clipboard.writeText(inviteUrl.href);
+    showToast("Convite copiado! Envie para sua tripulação.");
+  } catch (error) {
+    showToast(`Código da sala: ${roomCode}`);
+  }
+});
+$("#edit-character").addEventListener("click", () => $("#player-name").focus());
 $("#diary-nav").addEventListener("click", () => {
   $("#journal-card").scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth", block: "center" });
 });
@@ -403,13 +687,15 @@ $("#character-nav").addEventListener("click", () => {
   $("#character-card").scrollIntoView({ behavior: prefersReducedMotion ? "instant" : "smooth", block: "center" });
 });
 window.addEventListener("resize", drawResize);
+window.addEventListener("beforeunload", () => {
+  if (roomChannel) roomChannel.unsubscribe();
+});
 
-try {
-  const savedName = localStorage.getItem("vigilia-rpg-hero-name");
-  if (savedName) $("#hero-name").textContent = savedName;
-} catch (error) {
-  console.warn("Não foi possível carregar o nome salvo.", error);
-}
+applyProfile();
+setScene("initial", false);
+const roomFromInvite = new URLSearchParams(window.location.search).get("room");
+if (roomFromInvite && /^[A-HJ-NP-Z2-9]{8}$/.test(roomFromInvite)) $("#room-code").value = roomFromInvite;
 restoreSession();
+initializeSupabase();
 drawDie();
 idleAnimation();

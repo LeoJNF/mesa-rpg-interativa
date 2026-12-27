@@ -4,15 +4,15 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111313">
-    <meta name="description" content="Uma mesa de RPG de fantasia sombria para jogar no navegador.">
+    <meta name="description" content="Uma mesa de RPG de ficção científica para até quatro tripulantes.">
     <link rel="icon" href="data:,">
-    <title>A Vigília — Mesa de RPG</title>
+    <title>Órbita de Cinzas — Mesa de RPG</title>
     <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <div class="app-shell">
       <aside class="rail" aria-label="Navegação da campanha">
-        <a class="brand-mark" href="#" aria-label="A Vigília, início">V<span>✳</span></a>
+        <a class="brand-mark" href="#" aria-label="Órbita de Cinzas, início">V<span>✳</span></a>
         <div class="rail-rule"></div>
         <button class="rail-link active" aria-label="Aventura" title="Aventura">⌂</button>
         <button class="rail-link" aria-label="Diário" title="Diário" id="diary-nav">▤</button>
@@ -22,7 +22,7 @@
 
       <main class="main-content">
         <header class="topbar">
-          <div class="campaign-label"><span class="eyebrow">CAMPANHA</span><span class="campaign-name">A Vigília da Lua Partida</span></div>
+          <div class="campaign-label"><span class="eyebrow">CAMPANHA</span><span class="campaign-name">Órbita de Cinzas</span></div>
           <div class="session-status"><span class="status-pip"></span> A mesa está aberta</div>
           <button class="icon-button" id="reset-button" aria-label="Recomeçar aventura" title="Recomeçar aventura">↺</button>
         </header>
@@ -30,61 +30,78 @@
         <div class="workspace">
           <section class="story-column" aria-label="Narrativa da aventura">
             <div class="scene-heading">
-              <span class="chapter-tag"><span class="chapter-icon">✦</span> PRÓLOGO <span class="tag-divider">/</span> <span id="scene-number">01</span></span>
-              <span class="location-label"><span>⌖</span> <span id="scene-location">O litoral de Salmar</span></span>
+              <span class="chapter-tag"><span class="chapter-icon">✦</span> SETOR 7 <span class="tag-divider">/</span> <span id="scene-number">01</span></span>
+              <span class="location-label"><span>⌖</span> <span id="scene-location">Órbita de Nix</span></span>
             </div>
             <article class="story-card">
-              <div class="story-art" role="img" aria-label="Ruínas antigas sob uma lua dourada">
+              <div class="story-art space-art" role="img" aria-label="Nave espacial diante de um planeta distante">
                 <div class="moon"></div>
                 <div class="art-stars"></div>
                 <div class="far-ridge"></div>
                 <div class="sea"></div>
-                <div class="cliff cliff-left"></div>
-                <div class="cliff cliff-right"></div>
-                <div class="ruin ruin-one"><i></i><i></i><i></i><b></b></div>
-                <div class="ruin ruin-two"><i></i><i></i><b></b></div>
-                <div class="art-caption"><span class="caption-line"></span> AS RUÍNAS DE VÉSPERA</div>
+                <div class="planet-ring"></div>
+                <div class="ship-art"><i></i><b></b><span></span></div>
+                <div class="art-caption"><span class="caption-line"></span> FRONTEIRA EXTERNA · ANO 2319</div>
               </div>
               <div class="story-copy">
                 <div class="story-meta"><span class="narrator-mark">✦</span> <span>O MESTRE NARRA</span><span class="meta-line"></span><span id="story-time">AGORA</span></div>
-                <h1 id="story-title">A maré trouxe um presságio</h1>
-                <p id="story-text">A lua se partiu sobre Salmar há três noites. Desde então, os sinos da cidade tocam sozinhos, sempre que a maré baixa. Você chega às ruínas de Véspera seguindo um mapa encharcado e uma promessa que talvez nunca devesse ter feito.</p>
-                <div class="story-quote" id="story-quote">“Se ouvir seu nome vindo do mar, não responda.” <span>— aviso rabiscado no mapa</span></div>
+                <h1 id="story-title">O sinal que veio do vazio</h1>
+                <p id="story-text">Há seis horas, a estação Nix-9 desapareceu dos mapas. Agora ela transmite uma mensagem impossível: seu próprio pedido de socorro, enviado daqui a 19 minutos. A bordo da nave Andorinha, vocês são a única tripulação ao alcance.</p>
+                <div class="story-quote" id="story-quote">“Se a voz no rádio souber seu nome, corte a transmissão.” <span>— protocolo de contato desconhecido</span></div>
               </div>
             </article>
 
             <section class="choice-section" aria-labelledby="choice-title">
-              <div class="section-title-row"><h2 id="choice-title">O que você faz?</h2><span class="soft-hint">Escolha um caminho ou invente o seu.</span></div>
+              <div class="section-title-row"><h2 id="choice-title">Qual é a ordem da tripulação?</h2><span class="soft-hint">Escolha uma manobra ou descreva outra.</span></div>
               <div class="choices" id="choices">
-                <button class="choice-card" data-choice="ruinas">
-                  <span class="choice-number">01</span><span class="choice-copy"><strong>Examinar as ruínas</strong><small>Procurar uma entrada antes que a maré suba.</small></span><span class="choice-arrow">↗</span>
+                <button class="choice-card" data-choice="scan">
+                  <span class="choice-number">01</span><span class="choice-copy"><strong>Rastrear o sinal</strong><small>Triangular a transmissão antes que ela suma.</small></span><span class="choice-arrow">↗</span>
                 </button>
-                <button class="choice-card" data-choice="mar">
-                  <span class="choice-number">02</span><span class="choice-copy"><strong>Seguir os sinos</strong><small>Descer pela praia em direção ao som.</small></span><span class="choice-arrow">↗</span>
+                <button class="choice-card" data-choice="approach">
+                  <span class="choice-number">02</span><span class="choice-copy"><strong>Aproximar da estação</strong><small>Seguir direto ao alvo com a nave Andorinha.</small></span><span class="choice-arrow">↗</span>
                 </button>
-                <button class="choice-card" data-choice="esperar">
-                  <span class="choice-number">03</span><span class="choice-copy"><strong>Observar de longe</strong><small>Esperar e entender o que se move na névoa.</small></span><span class="choice-arrow">↗</span>
+                <button class="choice-card" data-choice="reply">
+                  <span class="choice-number">03</span><span class="choice-copy"><strong>Responder ao chamado</strong><small>Descobrir quem está do outro lado.</small></span><span class="choice-arrow">↗</span>
                 </button>
               </div>
               <form class="action-form" id="action-form">
                 <label class="sr-only" for="action-input">Descreva outra ação</label>
                 <span class="action-spark">✧</span>
-                <input id="action-input" autocomplete="off" maxlength="180" placeholder="Ou descreva qualquer outra ação..." required>
+                <input id="action-input" autocomplete="off" maxlength="180" placeholder="Descreva uma ação da tripulação..." required>
                 <button type="submit">Tentar <span>↗</span></button>
               </form>
             </section>
           </section>
 
           <aside class="side-column" aria-label="Personagem e dados">
+            <section class="room-card" id="room-card" aria-label="Sala multijogador">
+              <div class="card-heading"><span>SALA DA TRIPULAÇÃO</span><span class="crew-count" id="crew-count">0/4</span></div>
+              <label class="room-label" for="player-name">Seu nome</label>
+              <input class="room-input" id="player-name" maxlength="24" placeholder="Nome de chamada" autocomplete="nickname">
+              <label class="room-label" for="class-select">Sua classe</label>
+              <select class="room-input" id="class-select">
+                <option value="pilot">Piloto — reflexos e manobras</option>
+                <option value="engineer">Engenheira — ciência e reparos</option>
+                <option value="psion">Psíquica — mente e sinais</option>
+                <option value="guardian">Guardiã — combate e proteção</option>
+              </select>
+              <div class="room-actions">
+                <button class="room-button primary" id="create-room">CRIAR SALA</button>
+                <div class="join-row"><input class="room-input" id="room-code" maxlength="8" placeholder="CÓDIGO" aria-label="Código da sala"><button class="room-button" id="join-room">ENTRAR</button></div>
+              </div>
+              <div class="room-status" id="room-status" role="status">Solo por enquanto · até 4 tripulantes online</div>
+              <div class="player-list" id="player-list" aria-live="polite"></div>
+              <button class="share-room" id="share-room" hidden>Copiar convite</button>
+            </section>
             <section class="character-card" id="character-card">
               <div class="card-heading"><span>SEU PERSONAGEM</span><button class="text-button" id="edit-character">EDITAR</button></div>
               <div class="hero-identity">
                 <div class="avatar" aria-hidden="true"><span>✦</span><i></i></div>
-                <div><h2 id="hero-name">Liora</h2><p id="hero-class">Exploradora de relíquias</p></div>
+                <div><h2 id="hero-name">Comandante</h2><p id="hero-class">Piloto</p></div>
               </div>
               <div class="character-divider"></div>
-              <div class="stat-line"><span>Vitalidade</span><div class="health-track"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></div><b>5 / 6</b></div>
-              <div class="stat-chips"><span>AGI <b>+3</b></span><span>INT <b>+2</b></span><span>FOR <b>+1</b></span></div>
+              <div class="stat-line"><span>Integridade</span><div class="health-track"><i></i><i></i><i></i><i></i><i></i><i class="empty"></i></div><b>5 / 6</b></div>
+              <div class="stat-chips" id="stat-chips"><span>AGI <b>+3</b></span><span>INT <b>+1</b></span><span>FOR <b>+0</b></span></div>
             </section>
 
             <section class="dice-card" aria-label="Mesa de dados">
@@ -95,14 +112,14 @@
                 <div class="dice-shadow"></div>
                 <div class="roll-result" id="roll-result" aria-live="polite"></div>
               </div>
-              <p class="dice-caption" id="dice-caption">Um teste aguarda sua coragem.</p>
+              <p class="dice-caption" id="dice-caption">Um teste aguarda a tripulação.</p>
               <div class="roll-controls">
                 <label for="stat-select">Atributo</label>
                 <select id="stat-select">
                   <option value="agi">Agilidade (+3)</option>
-                  <option value="int">Inteligência (+2)</option>
-                  <option value="for">Força (+1)</option>
-                  <option value="cha">Presença (+0)</option>
+                  <option value="int">Inteligência (+1)</option>
+                  <option value="for">Força (+0)</option>
+                  <option value="cha">Presença (+1)</option>
                 </select>
                 <button class="roll-button" id="roll-button"><span>⚄</span> Rolar o d20 <kbd>⏎</kbd></button>
               </div>
@@ -119,6 +136,7 @@
       </main>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
     </div>
+    <script src="config.js"></script>
     <script src="app.js"></script>
   </body>
 </html>
