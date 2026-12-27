@@ -4,7 +4,7 @@ Aventura de ficção científica no navegador, com quatro classes jogáveis, tes
 
 ## Publicação
 
-O workflow em `.github/workflows/deploy-pages.yml` publica o site no GitHub Pages ao receber alterações em `main`. No repositório, habilite **Settings → Pages → Build and deployment → GitHub Actions**. O link aparece em **Settings → Pages** depois que o workflow terminar.
+O workflow em `.github/workflows/deploy-pages.yml` tenta habilitar e publicar o site no GitHub Pages ao receber alterações em `main`. Se a habilitação automática falhar, escolha **Settings → Pages → Build and deployment → GitHub Actions**. O link aparece em **Settings → Pages** depois que o workflow terminar.
 
 GitHub Pages gratuito requer que o repositório seja público. O site é estático e não guarda credenciais privadas.
 
