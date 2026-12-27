@@ -76,6 +76,45 @@ button { color: inherit; }
 .ship-art i { position: absolute; width: 17px; height: 4px; background: #64d9ff; left: 0; top: 14px; box-shadow: 0 0 10px #63dfff; }
 .ship-art b { position: absolute; width: 19px; height: 9px; top: 8px; left: 42px; border-radius: 50%; background: #8fa0c8; }
 .ship-art span { position: absolute; width: 2px; height: 26px; left: 25px; top: 9px; background: #b0b0cb; transform: rotate(65deg); }
+.warp-streaks { position: absolute; z-index: 2; inset: 0; opacity: 0; pointer-events: none; background: repeating-linear-gradient(165deg, transparent 0 48px, #b3dbff66 49px 50px, transparent 51px 90px); }
+.crew-silhouettes { position: absolute; z-index: 3; left: 22%; bottom: 15%; display: flex; align-items: flex-end; gap: 7px; filter: drop-shadow(0 0 9px #8ab8eb55); }
+.crew-figure { display: block; position: relative; width: 18px; height: 35px; animation: crew-float 3s ease-in-out infinite; }
+.crew-figure:nth-child(2) { height: 43px; animation-delay: -.8s; }.crew-figure:nth-child(3) { height: 31px; animation-delay: -1.6s; }
+.crew-figure i { position: absolute; left: 5px; top: 0; width: 12px; height: 12px; border: 2px solid #c6d9e8; border-radius: 50%; background: #384663; box-shadow: inset -3px -1px 0 #111b31; }
+.crew-figure b { position: absolute; bottom: 0; left: 2px; width: 17px; height: 23px; border: 1px solid #aeb9ca; border-radius: 8px 8px 5px 5px; background: linear-gradient(90deg, #46526c, #99a2b3 52%, #434d64); }
+.crew-figure:nth-child(2) b { height: 29px; }
+.crew-figure i, .crew-figure b { transition: filter .2s ease; }
+.scene-action { position: absolute; z-index: 6; right: 18px; bottom: 16px; max-width: 55%; padding: 8px 11px; border: 1px solid #c7d8f055; border-radius: 7px; background: #101629c9; color: #e4e6f0; font-size: 9px; letter-spacing: .4px; opacity: 0; transform: translateY(6px); transition: opacity .25s, transform .25s; pointer-events: none; }
+.scene-action.visible { opacity: 1; transform: translateY(0); }
+.space-art.beat-approach .ship-art, .space-art.beat-dock .ship-art, .space-art.beat-cross .ship-art { animation: ship-surge .95s cubic-bezier(.15,.7,.25,1); }
+.space-art.beat-scan .ship-art, .space-art.beat-scanstation .ship-art { animation: ship-scan 1.15s ease-in-out; }
+.space-art.beat-reply .ship-art, .space-art.beat-voice .ship-art, .space-art.beat-record .ship-art { animation: ship-signal 1.2s ease-in-out; }
+.space-art.beat-evade .ship-art { animation: ship-evade .85s ease-in-out; }
+.space-art.beat-repair .ship-art, .space-art.beat-close .ship-art { animation: ship-repair .9s ease-in-out; }
+.space-art.beat-approach .warp-streaks, .space-art.beat-dock .warp-streaks, .space-art.beat-cross .warp-streaks, .space-art.beat-evade .warp-streaks { animation: warp-flash .9s ease-out; }
+.space-art.beat-scan .planet-ring, .space-art.beat-scanstation .planet-ring { animation: scan-pulse 1.1s ease-out; }
+.space-art.beat-reply .planet-ring, .space-art.beat-voice .planet-ring, .space-art.beat-record .planet-ring { animation: signal-pulse 1.2s ease-out; }
+.space-art.beat-enter .ship-art { animation: ship-enter 1.1s cubic-bezier(.2,.8,.2,1); }
+.space-art.beat-roll-success .crew-figure, .space-art.beat-roll-critical .crew-figure { animation: crew-cheer .8s ease-out; }
+.space-art.beat-roll-failure .crew-figure { animation: crew-jolt .55s ease-in-out; }
+.space-art.beat-roll-critical .planet-ring { animation: critical-pulse 1s ease-out; }
+.space-art.beat-roll-failure .ship-art { animation: ship-jolt .55s ease-in-out; }
+.avatar.beat-reaction { animation: avatar-react .65s ease-out; }
+@keyframes crew-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes ship-surge { 0% { transform: translate(0,0) rotate(-13deg); filter: drop-shadow(0 0 13px #8ab8eb99); } 35% { transform: translate(36px,-7px) rotate(-9deg) scale(1.05); filter: drop-shadow(0 0 21px #8ab8eb); } 100% { transform: translate(0,0) rotate(-13deg); } }
+@keyframes ship-scan { 0%, 100% { transform: rotate(-13deg) scale(1); } 40% { transform: rotate(4deg) scale(1.12); filter: drop-shadow(0 0 24px #8ab8eb); } 70% { transform: rotate(-20deg) scale(1.04); } }
+@keyframes ship-signal { 0%, 100% { filter: drop-shadow(0 0 13px #8ab8eb99); } 30%, 70% { filter: drop-shadow(0 0 27px #cc9bff); } }
+@keyframes ship-evade { 0% { transform: translate(0,0) rotate(-13deg); } 45% { transform: translate(-25px,12px) rotate(-30deg); } 100% { transform: translate(0,0) rotate(-13deg); } }
+@keyframes ship-repair { 0%, 100% { filter: drop-shadow(0 0 13px #8ab8eb99); } 50% { filter: drop-shadow(0 0 24px #a9eec1); } }
+@keyframes ship-enter { 0% { transform: translate(0,0) rotate(-13deg) scale(1); } 75% { transform: translate(110px,-18px) rotate(-9deg) scale(.8); opacity: .8; } 100% { transform: translate(0,0) rotate(-13deg) scale(1); opacity: 1; } }
+@keyframes warp-flash { 0% { opacity: 0; background-position: 0 0; } 35% { opacity: .8; background-position: 70px -35px; } 100% { opacity: 0; background-position: 150px -70px; } }
+@keyframes scan-pulse { 0% { transform: rotate(-17deg) scale(.6); opacity: .25; } 60% { transform: rotate(-17deg) scale(1.6); opacity: .9; } 100% { transform: rotate(-17deg) scale(1.9); opacity: 0; } }
+@keyframes signal-pulse { 0% { transform: rotate(-17deg) scale(.85); opacity: .2; } 50% { transform: rotate(-17deg) scale(1.4); opacity: 1; } 100% { transform: rotate(-17deg) scale(1.75); opacity: .2; } }
+@keyframes crew-cheer { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-13px); } 65% { transform: translateY(-5px); } }
+@keyframes crew-jolt { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px) rotate(-5deg); } 60% { transform: translateX(3px) rotate(5deg); } }
+@keyframes ship-jolt { 0%, 100% { transform: rotate(-13deg); } 25% { transform: translateX(-5px) rotate(-18deg); } 60% { transform: translateX(5px) rotate(-7deg); } }
+@keyframes critical-pulse { 0% { transform: rotate(-17deg) scale(.5); opacity: 0; } 45% { transform: rotate(-17deg) scale(1.8); opacity: 1; } 100% { transform: rotate(-17deg) scale(2.2); opacity: 0; } }
+@keyframes avatar-react { 0%, 100% { box-shadow: 0 0 20px #c39b4e14; } 45% { box-shadow: 0 0 35px #8ab8eb, 0 0 0 4px #8ab8eb33; } }
 .art-caption { position: absolute; z-index: 5; left: 24px; bottom: 17px; display: flex; align-items: center; gap: 8px; color: #c3b9a4; font-size: 8px; font-weight: 700; letter-spacing: 1.6px; }
 .caption-line { width: 16px; height: 1px; background: var(--gold); }
 .story-copy { padding: 25px 29px 27px; }

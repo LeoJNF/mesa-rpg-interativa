@@ -83,8 +83,14 @@ let roomChannel = null;
 let roomCode = "";
 let connectionSequence = 0;
 let joinedAt = 0;
+let cinematicTimer;
 let profile = loadProfile();
 let supabaseClient = null;
+const cinematicClasses = [
+  "beat-approach", "beat-dock", "beat-cross", "beat-scan", "beat-scanstation",
+  "beat-reply", "beat-voice", "beat-record", "beat-evade", "beat-repair",
+  "beat-close", "beat-enter", "beat-roll-success", "beat-roll-failure", "beat-roll-critical"
+];
 
 const phi = (1 + Math.sqrt(5)) / 2;
 const vertices = [
@@ -291,6 +297,21 @@ function chooseAction(key, title) {
   }[key] || (sceneId === "initial" ? "signal" : "station");
   addJournal(`${title}: a tripulação age em conjunto.`);
   setScene(next);
+  const beats = {
+    scan: "Sensores varrem a estação em busca de uma resposta.",
+    approach: "A Andorinha acelera rumo à estação.",
+    reply: "A tripulação envia uma mensagem pelo vazio.",
+    dock: "A nave alinha com a escotilha de acoplagem.",
+    scanstation: "Um pulso de varredura atravessa o casco.",
+    evade: "A Andorinha desvia no último instante.",
+    cross: "A tripulação avança pela gravidade instável.",
+    repair: "As luzes da estação voltam a pulsar.",
+    voice: "Uma voz responde pelo canal da tripulação.",
+    close: "O núcleo começa a perder energia.",
+    record: "Uma nova mensagem atravessa o tempo.",
+    enter: "A nave mergulha na janela estelar."
+  };
+  playCinematic(key, beats[key] || "A tripulação se prepara para a próxima manobra.");
   broadcastState();
   showToast(`${profile.name} deu uma ordem à tripulação.`);
 }
@@ -374,6 +395,8 @@ function finishRoll(result) {
   const label = result.rawRoll === 20 ? "Sucesso crítico!" : result.rawRoll === 1 ? "Falha crítica." : result.success ? "Sucesso!" : "Quase — não desta vez.";
   $("#dice-caption").textContent = `${label} ${result.rawRoll} + ${result.modifier} = ${result.total}`;
   $("#last-roll").textContent = `${result.roller}: ${result.rawRoll} + ${result.modifier} = ${result.total} · ${statNames[result.selectedStat]}`;
+  const beat = result.rawRoll === 20 ? "roll-critical" : result.success ? "roll-success" : "roll-failure";
+  playCinematic(beat, `${label} · ${result.roller} rolou ${result.rawRoll} + ${result.modifier}.`);
   const description = result.action || "Teste da tripulação";
   const outcome = result.success
     ? `${description}: sucesso de ${result.roller} — ${result.rawRoll} + ${result.modifier} = ${result.total}.`
@@ -389,6 +412,26 @@ function currentState() {
   return { sceneId, journal, lastRoll };
 }
 
+function playCinematic(beat, caption) {
+  const art = $(".story-art");
+  art.classList.remove(...cinematicClasses);
+  void art.offsetWidth;
+  art.classList.add(`beat-${beat}`);
+  const action = $("#scene-action");
+  action.textContent = caption;
+  action.classList.add("visible");
+  const avatar = $(".avatar");
+  avatar.classList.remove("beat-reaction");
+  void avatar.offsetWidth;
+  avatar.classList.add("beat-reaction");
+  window.clearTimeout(cinematicTimer);
+  cinematicTimer = window.setTimeout(() => {
+    art.classList.remove(...cinematicClasses);
+    action.classList.remove("visible");
+    avatar.classList.remove("beat-reaction");
+  }, 2300);
+}
+
 function validRemoteState(state) {
   return state && scenes[state.sceneId] && Array.isArray(state.journal)
     && state.journal.length <= 4
@@ -398,6 +441,8 @@ function validRemoteState(state) {
 
 function applyRemoteState(state) {
   if (!validRemoteState(state)) return;
+  const sceneChanged = sceneId !== state.sceneId;
+  const rollChanged = state.lastRoll?.rawRoll !== lastRoll?.rawRoll || state.lastRoll?.roller !== lastRoll?.roller;
   setScene(state.sceneId, false);
   journal = state.journal;
   lastRoll = state.lastRoll || null;
@@ -406,6 +451,12 @@ function applyRemoteState(state) {
     $("#last-roll").textContent = `${lastRoll.roller || "Tripulação"}: ${lastRoll.rawRoll} + ${lastRoll.modifier || 0} = ${lastRoll.total} · ${statNames[lastRoll.selectedStat] || "Atributo"}`;
   }
   saveSession();
+  if (rollChanged && lastRoll?.rawRoll >= 1 && lastRoll.rawRoll <= 20) {
+    const beat = lastRoll.rawRoll === 20 ? "roll-critical" : lastRoll.success ? "roll-success" : "roll-failure";
+    playCinematic(beat, `Rolagem de ${lastRoll.roller || "tripulante"}: ${lastRoll.rawRoll} + ${lastRoll.modifier || 0}.`);
+  } else if (sceneChanged) {
+    playCinematic("approach", "A Andorinha segue para o próximo setor.");
+  }
 }
 
 function presencePlayers() {
